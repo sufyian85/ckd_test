@@ -1,8 +1,8 @@
 -- CKD Patient Diary — Database Schema
 -- MySQL 5.7+/8.0
 
-CREATE DATABASE IF NOT EXISTS ckd_diary CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE ckd_diary;
+CREATE DATABASE IF NOT EXISTS ckd_patient_diary_app CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE ckd_patient_diary_app;
 
 -- ---------------------------------------------------------------
 -- Users (patients only — no clinician/doctor role in this system)
