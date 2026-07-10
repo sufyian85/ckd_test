@@ -2,7 +2,7 @@
 require_once __DIR__ . '/includes/bootstrap.php';
 
 if (is_logged_in()) {
-    redirect('/dashboard.php');
+    redirect(u('/dashboard.php'));
 }
 
 $errors = [];
@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!attempt_login($email, $password)) {
         $errors[] = 'Incorrect email or password.';
     } else {
-        redirect('/dashboard.php');
+        redirect(u('/dashboard.php'));
     }
 }
 
@@ -42,6 +42,6 @@ include __DIR__ . '/includes/header.php';
     </div>
     <button type="submit" class="btn btn--block">Log in</button>
   </form>
-  <p class="text-center muted" style="margin-top:16px;">New here? <a href="/register.php">Create an account</a></p>
+  <p class="text-center muted" style="margin-top:16px;">New here? <a href="<?= u('/register.php') ?>">Create an account</a></p>
 </div>
 <?php include __DIR__ . '/includes/footer.php'; ?>

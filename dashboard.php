@@ -82,7 +82,7 @@ include __DIR__ . '/includes/header.php';
   <div class="stat <?= ($activeMedCount > 0 && $medsTakenToday < $activeMedCount) ? 'stat--warning' : '' ?>">
     <div class="stat__label">Meds taken today</div>
     <div class="stat__value"><?= $medsTakenToday ?>/<?= $activeMedCount ?></div>
-    <div class="stat__meta"><a href="/medications.php">Log medications →</a></div>
+    <div class="stat__meta"><a href="<?= u('/medications.php') ?>">Log medications →</a></div>
   </div>
 </div>
 
@@ -92,12 +92,12 @@ include __DIR__ . '/includes/header.php';
       <h2>Quick log</h2>
     </div>
     <div class="btn-row">
-      <a href="/vitals.php#log-bp" class="btn btn--ghost">+ Blood pressure</a>
-      <a href="/vitals.php#log-weight" class="btn btn--ghost">+ Weight</a>
-      <a href="/vitals.php#log-fluid" class="btn btn--ghost">+ Fluid</a>
-      <a href="/diet.php#log-food" class="btn btn--ghost">+ Meal</a>
-      <a href="/symptoms.php#log-symptom" class="btn btn--ghost">+ Symptom</a>
-      <a href="/labs.php#log-lab" class="btn btn--ghost">+ Lab result</a>
+      <a href="<?= u('/vitals.php') ?>#log-bp" class="btn btn--ghost">+ Blood pressure</a>
+      <a href="<?= u('/vitals.php') ?>#log-weight" class="btn btn--ghost">+ Weight</a>
+      <a href="<?= u('/vitals.php') ?>#log-fluid" class="btn btn--ghost">+ Fluid</a>
+      <a href="<?= u('/diet.php') ?>#log-food" class="btn btn--ghost">+ Meal</a>
+      <a href="<?= u('/symptoms.php') ?>#log-symptom" class="btn btn--ghost">+ Symptom</a>
+      <a href="<?= u('/labs.php') ?>#log-lab" class="btn btn--ghost">+ Lab result</a>
     </div>
   </div>
 
@@ -106,10 +106,10 @@ include __DIR__ . '/includes/header.php';
     <?php if ($latestEgfr): ?>
       <div class="stat__value" style="margin:0;"><?= h(number_format((float)$latestEgfr['value'],0)) ?> <span style="font-size:1rem;font-weight:600;color:var(--color-text-muted);">mL/min/1.73m²</span></div>
       <p class="muted" style="margin-top:6px;">Last recorded <?= h(date('M j, Y', strtotime($latestEgfr['recorded_at']))) ?>. CKD stage on file: <strong><?= h($user['ckd_stage'] ?: 'not set') ?></strong>.</p>
-      <a href="/labs.php">View lab trends →</a>
+      <a href="<?= u('/labs.php') ?>">View lab trends →</a>
     <?php else: ?>
       <p class="muted">No eGFR result logged yet.</p>
-      <a href="/labs.php#log-lab" class="btn btn--small">Log a lab result</a>
+      <a href="<?= u('/labs.php') ?>#log-lab" class="btn btn--small">Log a lab result</a>
     <?php endif; ?>
   </div>
 </div>
@@ -129,7 +129,7 @@ include __DIR__ . '/includes/header.php';
   <?php else: ?>
     <p class="empty-state">No moderate or severe symptoms logged this week.</p>
   <?php endif; ?>
-  <a href="/symptoms.php">Go to symptom diary →</a>
+  <a href="<?= u('/symptoms.php') ?>">Go to symptom diary →</a>
 </div>
 
 <div class="disclaimer">

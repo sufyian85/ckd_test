@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         flash_set('success', 'Meal logged.');
     }
-    redirect('/diet.php');
+    redirect(u('/diet.php'));
 }
 
 $today = date('Y-m-d');
@@ -82,7 +82,7 @@ include __DIR__ . '/includes/header.php';
     <?php endforeach; ?>
   </div>
   <?php if (!array_filter($targets)): ?>
-    <p class="field__hint" style="margin-top:12px;">Set your daily sodium, potassium, phosphorus, and protein targets in <a href="/profile.php">Profile</a> to track progress.</p>
+    <p class="field__hint" style="margin-top:12px;">Set your daily sodium, potassium, phosphorus, and protein targets in <a href="<?= u('/profile.php') ?>">Profile</a> to track progress.</p>
   <?php endif; ?>
 </div>
 

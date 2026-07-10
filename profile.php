@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $db->prepare('UPDATE users SET full_name=?, date_of_birth=?, ckd_stage=?, fluid_limit_ml=?, sodium_limit_mg=?, potassium_limit_mg=?, phosphorus_limit_mg=?, protein_limit_g=? WHERE id=?');
             $stmt->execute([$fullName, $dob, $stage, $fluidLimit, $sodiumLimit, $potassiumLimit, $phosphorusLimit, $proteinLimit, $uid]);
             flash_set('success', 'Profile updated.');
-            redirect('/profile.php');
+            redirect(u('/profile.php'));
         }
     } elseif ($action === 'change_password') {
         $current = post('current_password', '');
@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $db->prepare('UPDATE users SET password_hash=? WHERE id=?');
             $stmt->execute([password_hash($new, PASSWORD_DEFAULT), $uid]);
             flash_set('success', 'Password changed.');
-            redirect('/profile.php');
+            redirect(u('/profile.php'));
         }
     }
 }

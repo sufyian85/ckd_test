@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$uid, $labType, (float) $value, $labs[$labType]['unit'], $recordedAt, $notes]);
         flash_set('success', $labs[$labType]['label'] . ' result logged.');
     }
-    redirect('/labs.php');
+    redirect(u('/labs.php'));
 }
 
 $stmt = $db->prepare('SELECT * FROM lab_results WHERE user_id = ? ORDER BY recorded_at DESC, id DESC LIMIT 40');
@@ -36,7 +36,7 @@ if (!array_key_exists($selectedLab, $labs)) {
 
 $pageTitle = 'Labs';
 $active = 'labs';
-$extraScripts = ['/assets/js/charts.js'];
+$extraScripts = [u('/assets/js/charts.js')];
 include __DIR__ . '/includes/header.php';
 ?>
 <h1>Lab results</h1>
@@ -102,6 +102,6 @@ include __DIR__ . '/includes/header.php';
 </div>
 
 <script>
-loadChart('lab-chart', '/api/labs_data.php?lab_type=<?= h($selectedLab) ?>');
+loadChart('lab-chart', '<?= u('/api/labs_data.php?lab_type=') . h($selectedLab) ?>');
 </script>
 <?php include __DIR__ . '/includes/footer.php'; ?>

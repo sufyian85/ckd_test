@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    redirect('/medications.php');
+    redirect(u('/medications.php'));
 }
 
 $stmt = $db->prepare('SELECT * FROM medications WHERE user_id = ? AND active = 1 ORDER BY name');
@@ -77,7 +77,7 @@ include __DIR__ . '/includes/header.php';
 <p class="muted">Keep your medication list up to date and log whether you took each dose.</p>
 
 <div class="card disclaimer">
-  <strong>Before taking any new medication, including over-the-counter pain relief:</strong> people with CKD are usually advised to avoid NSAIDs (ibuprofen, naproxen, diclofenac) and to check with their care team before starting any new drug or supplement, since some common medicines can be hard on the kidneys. See <a href="/education.php">Learn</a> for more.
+  <strong>Before taking any new medication, including over-the-counter pain relief:</strong> people with CKD are usually advised to avoid NSAIDs (ibuprofen, naproxen, diclofenac) and to check with their care team before starting any new drug or supplement, since some common medicines can be hard on the kidneys. See <a href="<?= u('/education.php') ?>">Learn</a> for more.
 </div>
 
 <div class="grid grid--2">

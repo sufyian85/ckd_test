@@ -6,6 +6,41 @@ function h(?string $value): string
     return htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
 }
 
+/**
+ * Base path the app is served under, auto-detected by comparing the project
+ * root to the web server's document root. This lets every internal link
+ * work whether the app is deployed at the domain root (e.g. a dedicated
+ * vhost) or in a subfolder (e.g. http://localhost/ckd_test on WAMP/XAMPP).
+ * Can be overridden with app.base_url in config.php if auto-detection ever
+ * gets it wrong for an unusual server setup.
+ */
+function base_url(): string
+{
+    static $base = null;
+    if ($base === null) {
+        $configured = ckd_config()['app']['base_url'] ?? '';
+        if ($configured !== '') {
+            $base = rtrim($configured, '/');
+        } else {
+            $projectRoot = realpath(__DIR__ . '/..');
+            $docRoot = $_SERVER['DOCUMENT_ROOT'] ?? '';
+            $projectRoot = $projectRoot ? str_replace('\\', '/', $projectRoot) : '';
+            $docRoot = $docRoot ? str_replace('\\', '/', realpath($docRoot) ?: $docRoot) : '';
+            $base = '';
+            if ($projectRoot && $docRoot && stripos($projectRoot, $docRoot) === 0) {
+                $base = rtrim(substr($projectRoot, strlen($docRoot)), '/');
+            }
+        }
+    }
+    return $base;
+}
+
+/** Prefixes an app-relative path (starting with "/") with the detected base path. */
+function u(string $path): string
+{
+    return base_url() . $path;
+}
+
 function flash_set(string $type, string $message): void
 {
     $_SESSION['flash'][] = ['type' => $type, 'message' => $message];

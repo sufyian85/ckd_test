@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             flash_set('info', 'You logged a severe symptom. If this is new, worsening, or concerning, please contact your care team or seek medical attention.');
         }
     }
-    redirect('/symptoms.php');
+    redirect(u('/symptoms.php'));
 }
 
 $stmt = $db->prepare('SELECT * FROM symptom_logs WHERE user_id = ? ORDER BY logged_at DESC LIMIT 30');

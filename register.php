@@ -2,7 +2,7 @@
 require_once __DIR__ . '/includes/bootstrap.php';
 
 if (is_logged_in()) {
-    redirect('/dashboard.php');
+    redirect(u('/dashboard.php'));
 }
 
 $errors = [];
@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['user_id'] = (int) ckd_db()->lastInsertId();
 
         flash_set('success', 'Welcome! Your CKD Patient Diary account is ready. Set your targets in Profile whenever your care team gives you numbers to track.');
-        redirect('/dashboard.php');
+        redirect(u('/dashboard.php'));
     }
 }
 
@@ -82,6 +82,6 @@ include __DIR__ . '/includes/header.php';
     </div>
     <button type="submit" class="btn btn--block">Create account</button>
   </form>
-  <p class="text-center muted" style="margin-top:16px;">Already have an account? <a href="/login.php">Log in</a></p>
+  <p class="text-center muted" style="margin-top:16px;">Already have an account? <a href="<?= u('/login.php') ?>">Log in</a></p>
 </div>
 <?php include __DIR__ . '/includes/footer.php'; ?>

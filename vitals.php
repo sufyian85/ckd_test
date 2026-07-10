@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    redirect('/vitals.php');
+    redirect(u('/vitals.php'));
 }
 
 $stmt = $db->prepare('SELECT * FROM bp_logs WHERE user_id = ? ORDER BY recorded_at DESC LIMIT 15');
@@ -83,7 +83,7 @@ $fluidPct = $fluidLimit ? min(100, round(($fluidToday / $fluidLimit) * 100)) : 0
 
 $pageTitle = 'Vitals';
 $active = 'vitals';
-$extraScripts = ['/assets/js/charts.js'];
+$extraScripts = [u('/assets/js/charts.js')];
 include __DIR__ . '/includes/header.php';
 ?>
 <h1>Vitals</h1>
@@ -159,7 +159,7 @@ include __DIR__ . '/includes/header.php';
       <div class="progress"><div class="progress__bar <?= $fluidPct >= 100 ? 'is-danger' : ($fluidPct >= 80 ? 'is-warning' : '') ?>" style="width:<?= $fluidPct ?>%"></div></div>
       <div style="height:14px;"></div>
     <?php else: ?>
-      <p class="field__hint">Set a daily fluid allowance in <a href="/profile.php">Profile</a> to track progress against it.</p>
+      <p class="field__hint">Set a daily fluid allowance in <a href="<?= u('/profile.php') ?>">Profile</a> to track progress against it.</p>
     <?php endif; ?>
     <form method="post">
       <?= csrf_field() ?>
@@ -196,7 +196,7 @@ include __DIR__ . '/includes/header.php';
 </div>
 
 <script>
-loadChart('bp-chart', '/api/vitals_data.php?type=bp');
-loadChart('weight-chart', '/api/vitals_data.php?type=weight');
+loadChart('bp-chart', '<?= u('/api/vitals_data.php?type=bp') ?>');
+loadChart('weight-chart', '<?= u('/api/vitals_data.php?type=weight') ?>');
 </script>
 <?php include __DIR__ . '/includes/footer.php'; ?>

@@ -6,7 +6,7 @@
 </footer>
 <?php endif; ?>
 
-<script src="/assets/js/app.js"></script>
+<script src="<?= u('/assets/js/app.js') ?>"></script>
 <?php if (!empty($extraScripts)) foreach ($extraScripts as $src): ?>
 <script src="<?= h($src) ?>"></script>
 <?php endforeach; ?>
