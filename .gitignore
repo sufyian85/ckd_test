@@ -1,0 +1,11 @@
+# Local configuration (contains DB credentials) — copy config.sample.php instead
+config/config.php
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
